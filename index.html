@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bruk Desalegn Dana</title>
+    <style>
+        :root {
+            --bg: #f6f7fb;
+            --card: #ffffff;
+            --text: #181b20;
+            --muted: #525866;
+            --accent: #1a73e8;
+            --border: #e2e5ec;
+        }
+
+        body.dark {
+            --bg: #111318;
+            --card: #1a1d24;
+            --text: #f1f3f7;
+            --muted: #a3abb8;
+            --accent: #669df6;
+            --border: #2c313c;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: background 0.2s, color 0.2s;
+        }
+
+        main {
+            width: 100%;
+            max-width: 620px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.65rem;
+            letter-spacing: 0.02em;
+        }
+
+        p {
+            line-height: 1.6;
+            color: var(--muted);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+            display: grid;
+            gap: 10px;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: border-color 0.15s;
+        }
+
+        li:hover {
+            border-color: var(--accent);
+        }
+
+        li.done span {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+
+        .status {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        form {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        button {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #ffffff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #theme-toggle {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+            font-size: 0.85rem;
+            padding: 6px 12px;
+        }
+
+        #progress {
+            font-size: 0.9rem;
+            margin: 8px 0 0;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <header>
+            <h1>BRUK DESALEGN DANA</h1>
+            <button id="theme-toggle" type="button">Dark mode</button>
+        </header>
+
+        <p>
+            Hi, I am a student learning web development. I joined GDG to build real
+            projects, practice modern tools, and collaborate with other developers.
+        </p>
+
+        <ul id="project-list">
+            <li><span>A personal portfolio website</span><small class="status">Planned</small></li>
+            <li><span>A study planner web app</span><small class="status">Planned</small></li>
+            <li><span>A campus event tracker</span><small class="status">Planned</small></li>
+        </ul>
+
+        <form id="project-form">
+            <input id="project-input" type="text" placeholder="Add another project idea..." required />
+            <button type="submit">Add</button>
+        </form>
+
+        <p id="progress"></p>
+    </main>
+
+    <script>
+        const list = document.getElementById("project-list");
+        const form = document.getElementById("project-form");
+        const input = document.getElementById("project-input");
+        const progress = document.getElementById("progress");
+        const themeToggle = document.getElementById("theme-toggle");
+
+        function updateProgress() {
+            const total = list.querySelectorAll("li").length;
+            const done = list.querySelectorAll("li.done").length;
+            progress.textContent = `${done} of ${total} projects completed (click any item to toggle).`;
+        }
+
+        list.addEventListener("click", (event) => {
+            const item = event.target.closest("li");
+            if (!item) return;
+            item.classList.toggle("done");
+            item.querySelector(".status").textContent = item.classList.contains("done")
+                ? "Done"
+                : "Planned";
+            updateProgress();
+        });
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const title = input.value.trim();
+            if (!title) return;
+
+            const li = document.createElement("li");
+            const label = document.createElement("span");
+            const badge = document.createElement("small");
+            label.textContent = title;
+            badge.className = "status";
+            badge.textContent = "Planned";
+
+            li.append(label, badge);
+            list.append(li);
+            input.value = "";
+            updateProgress();
+        });
+
+        themeToggle.addEventListener("click", () => {
+            const isDark = document.body.classList.toggle("dark");
+            themeToggle.textContent = isDark ? "Light mode" : "Dark mode";
+        });
+
+        updateProgress();
+    </script>
+</body>
+
+</html>
